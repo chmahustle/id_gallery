@@ -5,11 +5,11 @@ import { BrandsSection } from './BrandsSection'
 import { FeaturedSection } from './FeaturedSection'
 import { InteriorsSection } from './InteriorsSection'
 import { PartnersSection } from './PartnersSection'
-import { hasVerifiedShowrooms } from './showroomsVisibility'
+import { hasShowrooms } from './showroomsVisibility'
 import { ShowroomsSection } from './ShowroomsSection'
 
 /* баннеры на всю ширину идут лентой (BannerStack), остальные разделы — сами по себе */
-const BANNERS = new Set<HomeSectionId>(['brands', 'interiors', 'showrooms'])
+const BANNERS = new Set<HomeSectionId>(['brands', 'showrooms'])
 
 function renderSection(id: HomeSectionId): ReactNode {
   switch (id) {
@@ -22,7 +22,7 @@ function renderSection(id: HomeSectionId): ReactNode {
     case 'partners':
       return <PartnersSection key={id} />
     case 'showrooms':
-      return hasVerifiedShowrooms() ? <ShowroomsSection key={id} /> : null
+      return hasShowrooms() ? <ShowroomsSection key={id} /> : null
     default:
       return null
   }

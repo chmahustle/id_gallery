@@ -1,5 +1,4 @@
 import type { FeatureFlags, NavLink, NavSection } from '../types'
-import { categories } from './categories'
 
 /** Семь колонок меню в порядке владельца: О галерее → Журнал */
 
@@ -73,15 +72,6 @@ export const navigation: NavSection[] = [
       { label: 'Все товары', href: '/catalog' },
       { label: 'По комнатам', href: '/rooms/' },
     ],
-    subgroups: [
-      {
-        title: 'По типам',
-        links: categories.map((category) => ({
-          label: category.label,
-          href: `/catalog/${category.slug}`,
-        })),
-      },
-    ],
   },
   {
     title: 'Услуги',
@@ -153,17 +143,12 @@ export function applyTopNav(list: unknown) {
 
 export function applyMenu(list: unknown) {
   if (!Array.isArray(list)) return
-  const byTitle = new Map(navigation.map((section) => [section.title, section]))
   const sections: NavSection[] = list
     .filter((item) => item && typeof item.title === 'string' && item.title.trim())
     .map((item) => ({
       title: item.title.trim(),
       ...(typeof item.href === 'string' && item.href.trim() ? { href: item.href.trim() } : {}),
       links: cleanLinks(item.links),
-      /* подгруппы (список типов в «Каталоге») остаются из кода */
-      ...(byTitle.get(item.keep || item.title)?.subgroups
-        ? { subgroups: byTitle.get(item.keep || item.title)!.subgroups }
-        : {}),
     }))
   if (sections.length) navigation.splice(0, navigation.length, ...sections)
 }

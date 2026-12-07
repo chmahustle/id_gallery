@@ -1,6 +1,5 @@
 import type { Category } from '../types'
 import { categories } from './categories'
-import { navigation } from './navigation'
 import { rooms, type Room } from './rooms'
 
 /**
@@ -36,17 +35,6 @@ export function applyTypesList(list: unknown) {
     })
   if (!next.length) return
   categories.splice(0, categories.length, ...next)
-  /* «По типам» в меню — тот же список */
-  for (const section of navigation) {
-    for (const group of section.subgroups || []) {
-      if (group.title !== 'По типам') continue
-      group.links.splice(
-        0,
-        group.links.length,
-        ...next.map((cat) => ({ label: cat.label, href: `/catalog/${cat.slug}` })),
-      )
-    }
-  }
 }
 
 export function applyRoomsList(list: unknown) {

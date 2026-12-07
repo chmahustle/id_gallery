@@ -94,8 +94,7 @@ export const homeSections = {
   interiors: {
     id: 'interiors',
     title: 'Интерьеры',
-    description:
-      'Посмотрите, как мебель, материалы и свет сочетаются в пространстве.',
+    description: 'Мебель, материалы и свет в едином пространстве.',
     cta: { label: 'Смотреть интерьеры', href: '/interiors/' },
   },
   featured: {
@@ -114,6 +113,7 @@ export const homeSections = {
   partners: {
     id: 'partners',
     title: 'Подбор и комплектация',
+    description: 'От выбора отдельных предметов до комплектации интерьера.',
     cta: { label: 'Обсудить подбор', href: '/services/podbor' },
     tradeLink: { label: 'Для профессионалов', href: '/trade' },
   },

@@ -1,10 +1,10 @@
 import { homeBannerImages, homeSections } from '../../data/home'
-import { hasVerifiedShowrooms } from './showroomsVisibility'
+import { hasShowrooms } from './showroomsVisibility'
 import { FullBleedBanner } from './FullBleedBanner'
 
 export function ShowroomsSection() {
   const copy = homeSections.showrooms
-  if (!hasVerifiedShowrooms()) return null
+  if (!hasShowrooms()) return null
 
   const img = homeBannerImages.showrooms
 
